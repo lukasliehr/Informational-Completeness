@@ -1,4 +1,5 @@
 import OperatorPhaseRetrieval.SeparableAtomless
+import OperatorPhaseRetrieval.Stability
 import Mathlib.Analysis.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
@@ -68,18 +69,6 @@ theorem measurementDistance_eq_iSup {ι : Type*} [Fintype ι] [Nonempty ι]
   · apply (pi_norm_le_iff_of_nonneg (Real.iSup_nonneg fun j => norm_nonneg _)).mpr
     exact fun j => le_ciSup hb j
   · exact ciSup_le fun j => norm_le_pi_norm (fun k => magnitude (U k f) - magnitude (U k g)) j
-
-/-- The stability estimate with the constant `2¹⁰⁰`, as an inequality between an infimum over
-global phases and a maximum over the measurements. -/
-theorem StableUnitaryFamily.iInf_le {V : Fin 5 → L2 μ ≃ₗᵢ[ℂ] L2 μ}
-    (hV : StableUnitaryFamily stabilityConstant V) (f g : L2 μ) :
-    ⨅ θ : ℝ, ‖f - Complex.exp (θ * Complex.I) • g‖ ≤
-      2 ^ 100 * ⨆ j, ‖modulusLp (V j f) - modulusLp (V j g)‖ := by
-  have h := hV f g
-  rw [phaseDistance_eq_iInf, measurementDistance_eq_iSup] at h
-  simp only [magnitude_eq_modulusLp] at h
-  unfold stabilityConstant at h
-  linarith
 
 end OperatorPhaseRetrieval
 

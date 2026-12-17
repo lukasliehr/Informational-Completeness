@@ -1,7 +1,7 @@
 import OperatorPhaseRetrieval.SeparableSupport
-import OperatorPhaseRetrieval.FiveUnitaryStability
+import OperatorPhaseRetrieval.Main
 
-/-! Both main theorems for arbitrary atomless measures with separable L². -/
+/-! Spatial transfer and Theorem C for atomless measures with separable L². -/
 
 noncomputable section
 
@@ -61,23 +61,6 @@ theorem phase_retrieval_of_separable_atomless [SeparableSpace (L2 μ)]
     apply transfer_projectionWorks W.symm (hS := main)
     intro f g
     simpa using (hW (W.symm f) (W.symm g)).symm
-
-/-- Theorem B, preserving both explicit constants and the identity first operator. -/
-theorem fiveUnitaryStability_of_separable_atomless [SeparableSpace (L2 μ)]
-    (hμ : AtomlessMeasure μ) : FiveUnitaryStability μ := by
-  rcases subsingleton_or_nontrivial (L2 μ) with hzero | hnonzero
-  · let : Subsingleton (L2 μ) := hzero
-    apply fiveUnitaryStability_of_family (fun _ => LinearIsometryEquiv.refl ℂ (L2 μ))
-    intro f g
-    have hd : phaseDistance f g = 0 :=
-      (phaseDistance_eq_zero_iff f g).mpr ⟨1, norm_one, Subsingleton.elim _ _⟩
-    rw [hd, mul_zero]
-    exact measurementDistance_nonneg _ _ _
-  · let : Nontrivial (L2 μ) := hnonzero
-    obtain ⟨W, hW⟩ := exists_separable_atomless_spatial_unitary μ hμ
-    obtain ⟨U, _, hU⟩ := fiveUnitaryStability_real
-    exact fiveUnitaryStability_of_family (transportUnitaryFamily W U)
-      (stableUnitaryFamily_transport W hW (fun f g => (hU f g).1))
 
 end OperatorPhaseRetrieval
 

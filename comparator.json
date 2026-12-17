@@ -3,7 +3,7 @@
   "solution_module": "Showcase_WithProofs",
   "theorem_names": [
     "InformationalCompleteness.uniqueness_from_two_measurements",
-    "InformationalCompleteness.stability_from_five_measurements",
+    "InformationalCompleteness.stability_from_three_measurements",
     "InformationalCompleteness.uniqueness_from_three_measurements"
   ],
   "definition_names": [],

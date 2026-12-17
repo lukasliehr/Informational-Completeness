@@ -55,9 +55,9 @@ theorem uniqueness_from_two_measurements (hμ : NonAtomic μ) [SeparableSpace L�
     ∀ ε > 0, ∃ U : Operator μ, IsUnitary U ∧ ‖U - 1‖ < ε ∧ InformationallyComplete ![1, U] := by
   sorry
 
-/-- Theorem B: five unitary operators, the first one the identity, determine pure states stably. -/
-theorem stability_from_five_measurements (hμ : NonAtomic μ) [SeparableSpace L²(μ)] :
-    ∃ U : Fin 5 → Operator μ, (∀ j, IsUnitary (U j)) ∧ U 0 = 1 ∧ DeterminePureStatesStably U := by
+/-- Theorem B: three unitary operators, the first one the identity, determine pure states stably. -/
+theorem stability_from_three_measurements (hμ : NonAtomic μ) [SeparableSpace L²(μ)] :
+    ∃ U : Fin 3 → Operator μ, (∀ j, IsUnitary (U j)) ∧ U 0 = 1 ∧ DeterminePureStatesStably U := by
   sorry
 
 /-- Theorem C: three unitary operators built from one projection are informationally complete. -/

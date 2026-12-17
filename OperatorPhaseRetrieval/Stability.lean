@@ -5,8 +5,7 @@ import OperatorPhaseRetrieval.SpatialExistence
 /-!
 # Unitary stability estimates and their transport
 
-These results prove the deterministic assembly steps of Theorem B.
-`FiveUnitaryStability` states the existence of five unitaries with explicit stability constants.
+The estimates, normalization, and spatial transport here work for general finite families.
 -/
 
 noncomputable section
@@ -117,37 +116,6 @@ theorem stableUnitaryFamily_transport (W : L2 μ ≃ₗᵢ[ℂ] L2 ν)
     phaseDistance_map W.symm.toLinearIsometry f g
   rw [hp] at h
   exact h
-
-/-- The stability constant `2⁻¹⁰⁰`, written as a positive reciprocal power. -/
-def stabilityConstant : ℝ := 1 / (2 : ℝ) ^ 100
-
-theorem stabilityConstant_pos : 0 < stabilityConstant := by
-  unfold stabilityConstant
-  positivity
-
-/-- Theorem B as a proposition, with five surjective unitaries and first measurement identity.
-The existence of such a family is proved in `SeparableAtomless.lean`. -/
-def FiveUnitaryStability (μ : Measure X) : Prop :=
-  ∃ U : Fin 5 → L2 μ ≃ₗᵢ[ℂ] L2 μ,
-    U 0 = LinearIsometryEquiv.refl ℂ (L2 μ) ∧
-    ∀ f g, stabilityConstant * phaseDistance f g ≤ measurementDistance U f g ∧
-      measurementDistance U f g ≤ phaseDistance f g
-
-/-- Deterministic final assembly: normalize the first measurement and prove the upper bound. -/
-theorem fiveUnitaryStability_of_family (U : Fin 5 → L2 μ ≃ₗᵢ[ℂ] L2 μ)
-    (hU : StableUnitaryFamily stabilityConstant U) : FiveUnitaryStability μ := by
-  refine ⟨normalizeUnitaryFamily U 0, normalizeUnitaryFamily_identity U 0, fun f g => ?_⟩
-  exact ⟨stableUnitaryFamily_normalize hU 0 f g, measurementDistance_le_phaseDistance _ f g⟩
-
-/-- The transfer of Theorem B between standard Borel spaces. -/
-theorem fiveUnitaryStability_transfer [StandardBorelSpace X] [StandardBorelSpace Y]
-    [SigmaFinite μ] [SigmaFinite ν] [NeZero μ] [NeZero ν]
-    [NullSingletonClass μ] [NullSingletonClass ν]
-    (h : FiveUnitaryStability μ) : FiveUnitaryStability ν := by
-  obtain ⟨U, _, hU⟩ := h
-  obtain ⟨W, hW⟩ := exists_spatial_unitary μ ν
-  exact fiveUnitaryStability_of_family (transportUnitaryFamily W U)
-    (stableUnitaryFamily_transport W hW (fun f g => (hU f g).1))
 
 end OperatorPhaseRetrieval
 

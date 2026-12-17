@@ -1,4 +1,4 @@
-import OperatorPhaseRetrieval.Formulations
+import OperatorPhaseRetrieval.Three
 import OperatorPhaseRetrieval.TwoUnitaryMain
 
 /-!
@@ -6,7 +6,7 @@ import OperatorPhaseRetrieval.TwoUnitaryMain
 
 Theorems A, B and C in the formulation of `Showcase.lean`, with the definitions of that file
 written out. Theorem A is obtained from the two measurements on `L²(ℝ)` in `TwoUnitaryMain.lean`,
-and Theorems B and C from the proof assembly in `SeparableAtomless.lean`.
+Theorem B from the ordered Gaussian construction, and Theorem C from spatial transfer.
 -/
 
 noncomputable section
@@ -74,20 +74,12 @@ theorem uniqueness_from_two_measurements (μ : Measure X) [SeparableSpace (L2 μ
   exact hc
 
 /-- Theorem B in the formulation of `Showcase.lean`. -/
-theorem stability_from_five_measurements (μ : Measure X) [SeparableSpace (L2 μ)]
+theorem stability_from_three_measurements (μ : Measure X) [SeparableSpace (L2 μ)]
     (hμ : AtomlessMeasure μ) :
-    ∃ U : Fin 5 → L2 μ →L[ℂ] L2 μ, (∀ j, Isometry (U j) ∧ Function.Surjective (U j)) ∧
+    ∃ U : Fin 3 → L2 μ →L[ℂ] L2 μ, (∀ j, Isometry (U j) ∧ Function.Surjective (U j)) ∧
       U 0 = 1 ∧ ∃ C > 0, ∀ ψ φ : L2 μ, ⨅ θ : ℝ, ‖ψ - Complex.exp (θ * Complex.I) • φ‖ ≤
         C * ⨆ j, ‖modulusLp (U j ψ) - modulusLp (U j φ)‖ := by
-  obtain ⟨V, hV0, hV⟩ := fiveUnitaryStability_of_separable_atomless μ hμ
-  refine ⟨fun j => (V j).toContinuousLinearEquiv.toContinuousLinearMap,
-    fun j => ⟨(V j).isometry, (V j).surjective⟩, ?_, 2 ^ 100, by positivity, fun ψ φ => ?_⟩
-  · apply ContinuousLinearMap.ext
-    intro x
-    show V 0 x = x
-    rw [hV0]
-    rfl
-  · exact StableUnitaryFamily.iInf_le (fun f g => (hV f g).1) ψ φ
+  exact Three.stability μ hμ
 
 /-- Theorem C in the formulation of `Showcase.lean`. -/
 theorem uniqueness_from_three_measurements (μ : Measure X) [SeparableSpace (L2 μ)]
